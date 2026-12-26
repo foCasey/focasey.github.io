@@ -40,12 +40,12 @@ def top(k, d):
 
 def install(k, d):
     """설치 방법"""
-    wifi = '처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.'
+    wifi = '처음 켤 때 AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요. 다른 foC 앱이 이미 받아 두었다면 다시 받지 않고 함께 써요.'
     need = f'<dl><dt>필요한 휴대폰</dt><dd>{d["need"]}</dd>'
     if k in OPEN:
         return f'''<section class="j" id="join"><h2>받기</h2>
 {store(d)}
-{need}<dt>처음 켤 때</dt><dd>AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
+{need}<dt>처음 켤 때</dt><dd>AI 모델(약 1.1GB)을 받으니 와이파이에서 해 주세요. 다른 foC 앱이 이미 받아 두었다면 다시 받지 않고 함께 써요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
     first = ('<b>아직 신청 전이신가요?</b> <a href="../tester/">테스터 신청</a>을 먼저 해 주세요. 등록 메일을 받으신 뒤에 받을 수 있어요.' if k in RECRUIT
              else '<b>아직 초대받지 않으셨나요?</b> 플레이 스토어에서 쓰는 구글 계정을 초대한 분께 먼저 알려 주세요.')
     join = f'<a class="btn" href="{JOIN[k]}">테스터 앱 받으러 가기</a>' if JOIN[k] else '<p class="btn off">참여 링크 준비 중</p>'
