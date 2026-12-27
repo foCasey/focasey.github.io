@@ -29,7 +29,9 @@ APPS={
  cry='<p class="cry">개굴개굴 말고, 기록기록.</p>', line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
  feats=[('녹음','한 번 누르면 녹음을 시작해요. 녹음은 휴대폰 안에만 저장돼요.','''<div class="tv note"><span class="rec"><i></i>녹음 중 12:04</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [12,26,40,20,48,34,18,42,28,14,36,22,10])+'''</span></div>'''),
   ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
-  ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>''')],
+  ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>'''),
+  ('참석자 나누기','누가 한 말인지 나눠서 보여 줘요. 이름도 붙일 수 있어요. 짧은 말은 가끔 틀려요.','''<div class="tv note"><p><span class="who a">● 참석자 1</span>금요일로 옮길까요?</p><p><span class="who b">● 지우</span>네, 금요일 괜찮아요.</p></div>'''),
+  ('다시 듣기','문장을 누르면 그 말부터 들려요. 1.5배, 2배로 빠르게도 들을 수 있어요.','''<div class="tv note"><p>금요일로 옮길까요?</p><p class="on">네, 금요일 괜찮아요.</p><div class="play"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--main)"/><path d="M14.5 11.5v13l10.5-6.5z" fill="#fff"/></svg><span class="bar"></span><span>1.5배</span></div></div>''')],
  priv='녹음과 글은 휴대폰 안에만 있어요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 인터넷은 주로 언어 팩과 AI 모델을 받을 때 써요. 구글 번역 도구가 오류 같은 사용 정보를 보낼 수 있지만, 녹음과 글은 들어가지 않아요.',
  miss=('가끔은 잘못 받아 적어요','휴대폰 속 작은 AI가 듣고, 적고, 번역해요. 소리가 작거나 여러 명이 한꺼번에 말하면 잘못 적거나 틀리게 번역할 수 있어요.','중요한 결정은 꼭 녹음을 다시 듣고 확인해 주세요.'),
  need='안드로이드 13 이상, 64비트 휴대폰',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
@@ -171,7 +173,7 @@ for k, d in APPS.items():
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
     write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t">{stage.tag(k)}<p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1>{stage.top(k, d)}</div><div class="art big" aria-hidden="true"><p class="pop talk-big" hidden></p>{big(d['a'])}</div></header>
 <main>
-<section class="f">
+<section class="f{' five' if len(d['feats']) == 5 else ''}">
 {feats}
 </section>
 <section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
