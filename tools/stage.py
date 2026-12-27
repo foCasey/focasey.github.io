@@ -43,6 +43,14 @@ def top(k, d):
     return store(d) if k in OPEN else '<a class="btn" href="#join">테스터 앱 받기</a>'
 
 
+def cloud(d):
+    """연결할 수 있는 외부 AI. 휴대폰에서 어색한 데서 줄이 나뉘지 않게 <b>로 묶음"""
+    says = [d['cloud'] + '에 ChatGPT, Claude를 내 API 키로 <b>연결할 수 있어요.</b>',
+            'API 키는 AI 회사에서 발급받아야 하고, <b>대부분 유료예요.</b>',
+            'Gemini API는 18세 미만도 쓸 수 있는 앱에는 <b>넣을 수 없는</b> 약관이 있어 연결하지 않아요.']
+    return '<dt>연결할 수 있는 외부 AI (선택)</dt><dd class="ai">' + ''.join(f'<span>{x}</span>' for x in says) + '</dd>'
+
+
 def install(k, d):
     """설치 방법"""
     wifi = '처음 켤 때 ' + MODEL
@@ -50,7 +58,7 @@ def install(k, d):
     if k in OPEN:
         return f'''<section class="j" id="join"><h2>받기</h2>
 {store(d)}
-{need}<dt>처음 켤 때</dt><dd>{MODEL}</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
+{need}<dt>처음 켤 때</dt><dd>{MODEL}</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd>{cloud(d)}</dl></section>'''
     first = ('<b>아직 신청 전이신가요?</b> <a href="../tester/">테스터 신청</a>을 먼저 해 주세요. 등록 메일을 받으신 뒤에 받을 수 있어요.' if k in RECRUIT
              else '<b>아직 초대받지 않으셨나요?</b> 플레이 스토어에서 쓰는 구글 계정을 초대한 분께 먼저 알려 주세요.')
     join = f'<a class="btn" href="{JOIN[k]}">테스터 앱 받으러 가기</a>' if JOIN[k] else '<p class="btn off">참여 링크 준비 중</p>'
@@ -59,4 +67,4 @@ def install(k, d):
 <li><b>구글 화면에서 참여하기</b><span>“초대 수락” 같은 참여 버튼을 누르면 플레이 스토어로 가는 링크가 나와요.</span></li>
 <li><b>플레이 스토어에서 설치하기</b><span>{wifi}</span></li></ol>
 <div class="help"><h3>안 될 때는</h3><p><b>“항목을 찾을 수 없습니다”가 나오면</b> 플레이 스토어와 크롬이 등록된 계정인지 봐 주세요. 구글 계정이 여러 개면 다를 수 있어요.</p><p><b>같은 계정인데도 안 되면</b> 하루쯤 뒤에 다시 해 보세요. 등록이 반영되는 데 시간이 걸릴 수 있어요.</p>{HELP.get(k, '')}</div>
-{need}<dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd></dl></section>'''
+{need}<dt>스토어에 보이는 이름</dt><dd>검토 전에는 <span class="k">{d['pkg']}</span> 로 보일 수 있어요. 맞는 앱이에요.</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd>{cloud(d)}</dl></section>'''
