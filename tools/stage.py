@@ -54,7 +54,7 @@ def cloud(d):
 def install(k, d):
     """설치 방법"""
     wifi = '처음 켤 때 ' + MODEL
-    need = f'<dl><dt>필요한 휴대폰</dt><dd>{d["need"]}</dd>'
+    need = f'<dl><dt>필요한 휴대폰</dt><dd>{d["need"]}</dd><dt>쓸 수 있는 언어</dt><dd>{d["langs"]}</dd>'
     if k in OPEN:
         return f'''<section class="j" id="join"><h2>받기</h2>
 {store(d)}

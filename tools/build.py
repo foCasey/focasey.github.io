@@ -22,19 +22,22 @@ APPS={
  feats=[('자막번역','영상 위 자막에 상자를 맞추면 계속 읽어서 번역해요.','''<div class="tv"><i class="hill"></i><i class="sun"></i><b class="sub">See you tomorrow!</b><b class="win">내일 만나요!</b></div>'''),
   ('음성번역','자막이 없는 영상은 소리를 듣고 번역해요.','''<div class="tv voice"><i class="hill"></i><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [10,20,34,22,44,30,16,38,26,12,30,18,8])+'''</span><b class="win">만나서 반가워요.</b></div>'''),
   ('번역렌즈','카메라로 비추면 글자 자리에 번역과 발음이 떠요.','''<div class="tv lens"><span class="sign"><s>出口</s><em>출구<small>데구치</small></em></span></div>''')],
- priv='번역은 휴대폰 안에서 해요',pd='화면과 소리를 휴대폰 밖으로 보내지 않아요. 외부 AI 번역은 직접 고를 때만 써요.',
+ priv='번역은 휴대폰 안에서 해요',pd='화면과 소리를 휴대폰 밖으로 보내지 않아요. 외부 AI 번역은 직접 고를 때만 쓰고, 그때는 글자만 그 회사로 보내요.',
  miss=('가끔은 잘못 알아들어요','휴대폰 속 작은 AI가 읽고, 듣고, 번역해요. 흐린 자막이나 빠른 말, 시끄러운 소리에서는 잘못 읽거나 틀리게 번역할 수 있어요.','중요한 내용은 꼭 원문을 확인해 주세요.'),
- need='안드로이드 8 이상, 64비트 휴대폰',cloud='번역',extra='넷플릭스처럼 캡처를 막는 앱에서는 번역되지 않아요.',pkg='com.foCasey.livetranslator'),
+ need='안드로이드 8 이상, 64비트 휴대폰',langs='영어, 일본어, 중국어, 한국어, 스페인어, 프랑스어, 독일어',cloud='번역',extra='넷플릭스처럼 캡처를 막는 앱에서는 번역되지 않아요.',pkg='com.foCasey.livetranslator'),
 'notes':dict(name='foC 실시간노트',a='frog',bg='#d3f1e9',main='#0c7a6b',deep='#07473f',tint='#e9f8f4',
  cry='<p class="cry">개굴개굴 말고, 기록기록.</p>', line='회의를 녹음하고<br>받아 적고 번역까지',one='회의를 녹음하고 받아 적고 번역까지 해요',
  feats=[('녹음','한 번 누르면 녹음을 시작해요. 녹음은 휴대폰 안에만 저장돼요.','''<div class="tv note"><span class="rec"><i></i>녹음 중 12:04</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [12,26,40,20,48,34,18,42,28,14,36,22,10])+'''</span></div>'''),
   ('받아 적기','말하는 동안 글로 바뀌어요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.</p><p>Friday works for me.</p><p class="now">I will send the</p></div>'''),
   ('번역','받아 적은 문장 아래에 우리말 번역이 나와요.','''<div class="tv note"><p>Let\'s move the meeting to Friday.<em>회의를 금요일로 옮기죠.</em></p><p>Friday works for me.<em>저는 금요일 괜찮아요.</em></p></div>'''),
   ('참석자 나누기','누가 한 말인지 나눠서 보여 줘요. 이름도 붙일 수 있어요. 짧은 말은 가끔 틀려요.','''<div class="tv note"><p><span class="who a">● 참석자 1</span>금요일로 옮길까요?</p><p><span class="who b">● 지우</span>네, 금요일 괜찮아요.</p></div>'''),
-  ('다시 듣기','문장을 누르면 그 말부터 들려요. 1.5배, 2배로 빠르게도 들을 수 있어요.','''<div class="tv note"><p>금요일로 옮길까요?</p><p class="on">네, 금요일 괜찮아요.</p><div class="play"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--main)"/><path d="M14.5 11.5v13l10.5-6.5z" fill="#fff"/></svg><span class="bar"></span><span>1.5배</span></div></div>''')],
+  ('다시 듣기','문장을 고르고 ▶를 누르면 그 말부터 들려요. 1.5배, 2배로 빠르게도 들을 수 있어요.','''<div class="tv note"><p>금요일로 옮길까요?</p><p class="on">네, 금요일 괜찮아요.</p><div class="play"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="var(--main)"/><path d="M14.5 11.5v13l10.5-6.5z" fill="#fff"/></svg><span class="bar"></span><span>1.5배</span></div></div>'''),
+  ('글 고치기','잘못 적힌 문장은 다시 들으며 고쳐요. 같은 말은 한 번에 바꾸고, 번역도 다시 해요.','''<div class="tv note"><p><s>김요일</s> <mark>금요일</mark>로 옮길까요?<small class="chip">고침</small></p><p>네, <mark>금요일</mark> 괜찮아요.<small class="chip">고침</small></p></div>'''),
+  ('뜻 보기','모르는 말을 길게 누르면 위키백과에서 뜻을 찾아요. 한 번 본 뜻은 인터넷 없이도 나와요.','''<div class="tv note"><p>이번 <mark>스프린트</mark>에 넣을까요?</p><p class="mean"><b>스프린트</b>짧은 기간마다 할 일을 정해 만드는 방법<small>위키백과</small></p></div>'''),
+  ('AI로 정리','회의 글을 복사해 쓰던 AI에 넣으면 회의록으로 정리해 줘요. API 키가 있으면 앱에서 바로 만들어요.','''<div class="tv note"><p class="mean"><b>결정 사항</b>회의를 금요일로 옮김</p><p class="mean"><b>할 일</b>지우: 새 일정 알리기</p></div>''')],
  priv='녹음과 번역은 휴대폰 안에서 해요',pd='녹음, 받아 적기, 번역을 모두 휴대폰 안에서 해요. 외부 AI로 회의록을 만들 때는 회의 글이 그 회사로, "뜻 보기"를 누르면 고른 말이 위키백과로 가요. 둘 다 직접 누를 때만이에요. 인터넷은 주로 언어 팩과 AI 모델을 받을 때 써요. 구글 번역 도구가 오류 같은 사용 정보를 보낼 수 있지만, 녹음과 글은 들어가지 않아요.',
  miss=('가끔은 잘못 받아 적어요','휴대폰 속 작은 AI가 듣고, 적고, 번역해요. 소리가 작거나 여러 명이 한꺼번에 말하면 잘못 적거나 틀리게 번역할 수 있어요.','중요한 결정은 꼭 녹음을 다시 듣고 확인해 주세요.'),
- need='안드로이드 13 이상, 64비트 휴대폰',cloud='회의록 만들기',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
+ need='안드로이드 13 이상, 64비트 휴대폰',langs='한국어, 영어, 일본어, 중국어',cloud='회의록 만들기',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes')}
 
 # 아직 정해지지 않은 앱: 동물만 먼저 보여 줌. 앱이 정해지면 APPS 로 옮김
 SOON = {
@@ -181,7 +184,7 @@ for k, d in APPS.items():
     feats = '\n'.join(f'<article>{p}<h3>{t}</h3><p>{x}</p></article>' for t, x, p in d['feats'])
     write(f'{k}/index.html', head(d['name'], d['one'], f'{k}/', '../', k, colors, d['a']).replace('</head>', STORY.strip().replace('assets/', '../assets/') + '\n' + FUN_CSS).replace('<body>', f'<body data-fun="{d["a"]}">') + f'''<header><div class="t">{stage.tag(k)}<p class="n">{d['name']}</p>{d.get('cry', '')}<h1>{d['line']}</h1>{stage.top(k, d)}</div><div class="art big" aria-hidden="true"><p class="pop talk-big" hidden></p>{big(d['a'])}</div></header>
 <main>
-<section class="f{' five' if len(d['feats']) == 5 else ''}">
+<section class="f{' two' if len(d['feats']) % 3 == 2 else ''}">
 {feats}
 </section>
 <section class="p"><h2>{d['priv']}</h2><p>{d['pd']}</p></section>
