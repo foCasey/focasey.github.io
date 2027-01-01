@@ -2,7 +2,7 @@
 
 # 초대만: 초대한 분만 테스트 | 모집: 테스터 신청도 받음 (FORM 필요) | 출시: 누구나 스토어에서 받음
 # '출시' 는 로그인하지 않은 상태에서 스토어 페이지가 열리는 것을 확인한 뒤에만 바꾼다
-STAGE = {'translator': '모집', 'notes': '모집'}
+STAGE = {'translator': '모집', 'notes': '모집', 'talk': '초대만'}
 # 구글 설문지 주소. 고치기 · 철회하기 링크는 이대로 씀
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdjC2zKGBLyk0B94ypiMrL9Ci04PDF2Bs8MJkfiI6WmCPpprQ/viewform'
 # 신청 버튼: 첫 질문의 "네, 신청할게요"가 미리 골라짐. 설문지에서 그 선택지의 글을 바꾸면 여기도 바꾼다
@@ -11,6 +11,7 @@ APPLY = FORM + '?usp=pp_url&amp;entry.1738487997=%EB%84%A4,+%EC%8B%A0%EC%B2%AD%E
 JOIN = {
     'translator': 'https://play.google.com/apps/internaltest/4700053425135885062',
     'notes': 'https://play.google.com/apps/internaltest/4700174463776410113',
+    'talk': '',
 }
 
 # 처음 켤 때의 안내. 설치 방법과 신청 페이지가 함께 씀. 앱이 늘어도 고치지 않게 앱 이름은 넣지 않음
@@ -44,7 +45,9 @@ def top(k, d):
 
 
 def cloud(d):
-    """연결할 수 있는 외부 AI. 휴대폰에서 어색한 데서 줄이 나뉘지 않게 <b>로 묶음"""
+    """연결할 수 있는 외부 AI (없는 앱은 빈 글). 휴대폰에서 어색한 데서 줄이 나뉘지 않게 <b>로 묶음"""
+    if 'cloud' not in d:
+        return ''
     says = [d['cloud'] + '에 ChatGPT, Claude를 내 API 키로 <b>연결할 수 있어요.</b>',
             'API 키는 AI 회사에서 발급받아야 하고, <b>대부분 유료예요.</b>',
             'Gemini API는 18세 미만도 쓸 수 있는 앱에는 <b>넣을 수 없는</b> 약관이 있어 연결하지 않아요.']
@@ -53,12 +56,13 @@ def cloud(d):
 
 def install(k, d):
     """설치 방법"""
-    wifi = '처음 켤 때 ' + MODEL
+    model = d.get('model', MODEL)
+    wifi = '처음 켤 때 ' + model
     need = f'<dl><dt>필요한 휴대폰</dt><dd>{d["need"]}</dd><dt>쓸 수 있는 언어</dt><dd>{d["langs"]}</dd>'
     if k in OPEN:
         return f'''<section class="j" id="join"><h2>받기</h2>
 {store(d)}
-{need}<dt>처음 켤 때</dt><dd>{MODEL}</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd>{cloud(d)}</dl></section>'''
+{need}<dt>처음 켤 때</dt><dd>{model}</dd><dt>알아 두세요</dt><dd>{d['extra']}</dd>{cloud(d)}</dl></section>'''
     first = ('<b>아직 신청 전이신가요?</b> <a href="../tester/">테스터 신청</a>을 먼저 해 주세요. 등록 메일을 받으신 뒤에 받을 수 있어요.' if k in RECRUIT
              else '<b>아직 초대받지 않으셨나요?</b> 플레이 스토어에서 쓰는 구글 계정을 초대한 분께 먼저 알려 주세요.')
     join = f'<a class="btn" href="{JOIN[k]}">테스터 앱 받으러 가기</a>' if JOIN[k] else '<p class="btn off">참여 링크 준비 중</p>'

@@ -8,10 +8,12 @@ foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로
 | foC 패밀리 (앱 소개 첫 페이지) | `/apps/` |
 | foC 실시간번역 | `/apps/translator/` , `/apps/translator/privacy/` |
 | foC 실시간노트 | `/apps/notes/` , `/apps/notes/privacy/` |
+| foC 실시간대화 | `/apps/talk/` , `/apps/talk/privacy/` |
 | 공지사항 (두 앱에서 바로 열림. 주소를 바꾸지 않는다) | `/apps/notice/` , `/apps/notice/?app=notes` , `/apps/notice/?app=translator` |
 | 의견 보내기 (앱에서 열면 구글 설문지로 바로 넘김. 주소를 바꾸지 않는다) | `/apps/feedback/` , `/apps/feedback/?app=notes` , `/apps/feedback/?app=translator` |
 | 테스터 모집 | `/apps/tester/` |
-| 앱 구상 중 (토끼 · 고양이 · 펭귄) | `/apps/rabbit/` , `/apps/cat/` , `/apps/penguin/` |
+| 앱 구상 중 (고양이 · 펭귄) | `/apps/cat/` , `/apps/penguin/` |
+| 예전 토끼 페이지 (실시간대화로 넘김) | `/apps/rabbit/` |
 
 - **공개용 저장소다.** 앱 소스 · 키 · 연락처 · 개인 정보를 넣지 않는다.
 - 페이지는 모두 `apps/` 안에 있고, HTML 은 `tools/build.py` 가 만든다. 글은 거기서, 참여 링크(`JOIN`)는 `tools/stage.py` 에서 고치고 `python3 tools/build.py` 를 돌린다. 모양은 `apps/assets/page.css`.

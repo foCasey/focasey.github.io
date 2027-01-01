@@ -10,6 +10,7 @@ FROG = {
     'read': '이 기록을 읽고 계심. 조금 민망함', 'touch': ['저를 누르심', '또 누르심', '기록기록', '기록기록기록기록', '팔이 아픔. 저 말고 손님이'],
 }
 RABBIT = {
+    'peek': ['깜빡깜빡', '나 불렀어?', '…왜 불렀더라?', '아무튼 반가워!'],
     'ideas': ['냉장고를 열면 왜 열었는지 알려 주는 앱!', '장바구니에 담으면 "그거 집에 있잖아" 하는 앱!', '다이어트는 내일부터! 그 내일이 며칠째인지 세어 주는 앱!',
               '잃어버린 휴대폰을 그 휴대폰으로 찾는 앱!', '제가 방금 무슨 말을 했는지 알려 주는 앱!'],
     'middle': '그러니까 이게 뭐냐면…', 'forgot': ['뭐였지?', '나 왜 신났었지?', '근데 누구세요?', '이번엔 진짜야! …뭐가?'],
@@ -59,6 +60,13 @@ def frog(face):
 '''
 
 
+def rabbit(face):
+    return f'''<section class="fun idea"><h2>토끼의 다음 앱 발표</h2><p>실시간대화를 만들고 자신감이 생겼어요.</p>
+<div class="say-row"><svg viewBox="-128 -128 256 236" aria-hidden="true"><g class="j">{face}</g></svg><p class="talk" role="status">이번엔 진짜야!</p></div>
+<div class="keys"><button type="button" id="go">새 앱 발표 듣기</button></div><small>이 앱들은 나오지 않습니다. 토끼가 잊어버렸습니다.</small></section>
+'''
+
+
 def bubble(first):
     return f'<p class="pop talk" role="status">{first}</p>'
 
@@ -68,7 +76,6 @@ CAT_KEYS = '<div class="keys"><button type="button" id="go">고양이 깨우기<
 PENGUIN_KEYS = ('<div class="keys ask">' + ''.join(f'<button type="button" data-t="{a}">{q}</button>' for q, a in PENGUIN['qa'])
                 + '</div><div class="keys end" hidden><button type="button">합격</button><button type="button">불합격</button></div>')
 SOON_FUN = {
-    'rabbit': dict(h1='아이디어는<br>백 개나 있어요', say='기억나는 게 없을 뿐이에요.', keys=RABBIT_KEYS, first='이번엔 진짜야!', data=RABBIT),
     'cat': dict(h1='아무것도 안 하는<br>페이지예요', say='가만히 계시면 제대로 보시는 거예요.', keys=CAT_KEYS, first='왜옹', data=CAT),
     'penguin': dict(h1='면접을<br>봐 주세요', say='어떤 앱이 될지 모르지만 준비는 됐대요.', keys=PENGUIN_KEYS, first=PENGUIN['hello'], data=PENGUIN),
 }

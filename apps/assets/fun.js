@@ -71,12 +71,12 @@
     rabbit() {
       let n = 0;
       const go = $('#go'), show = () => {
-        stop(); say(data.ideas[n % data.ideas.length]); hop(animal, 34); go.textContent = '계속 듣는 중';
+        stop(); say(data.ideas[n % data.ideas.length]); hop($('.idea .j'), 34); go.textContent = '계속 듣는 중';
         later(() => say(data.middle), 2600);
         later(() => say('…', true), 4200);
         later(() => { say(data.forgot[n++ % data.forgot.length]); go.textContent = '다시 발표해 주세요'; }, 5400);
       };
-      go.onclick = $('.soon .d').onclick = show;
+      go.onclick = show;
     },
 
     cat() {
