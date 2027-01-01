@@ -11,7 +11,7 @@ APPLY = FORM + '?usp=pp_url&amp;entry.1738487997=%EB%84%A4,+%EC%8B%A0%EC%B2%AD%E
 JOIN = {
     'translator': 'https://play.google.com/apps/internaltest/4700053425135885062',
     'notes': 'https://play.google.com/apps/internaltest/4700174463776410113',
-    'talk': '',
+    'talk': 'https://play.google.com/apps/internaltest/4700421486957967854',
 }
 
 # 처음 켤 때의 안내. 설치 방법과 신청 페이지가 함께 씀. 앱이 늘어도 고치지 않게 앱 이름은 넣지 않음
