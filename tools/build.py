@@ -41,12 +41,15 @@ APPS={
  need='안드로이드 13 이상, 64비트 휴대폰',langs='한국어, 영어, 일본어, 중국어<br>베트남어, 인도네시아어, 태국어는 "자동"으로 알아듣지 못해서, 말하는 언어를 직접 골라야 해요.',cloud='회의록 만들기',extra='녹음하기 전에 함께 있는 분들께 먼저 알려 주세요.',pkg='com.foCasey.livenotes'),
 'talk':dict(name='foC 실시간대화',a='rabbit',bg='#ffe1ea',main='#ad2f63',deep='#6d1738',tint='#fff2f6',
  line='외국인과 이야기할 때<br>옆에서 바로 번역',one='상대의 말은 한국어로, 내 말은 상대의 말로 들려줘요',
- feats=[('듣고 번역','상대가 말하면 받아 적고, 한국어 번역을 크게 보여 줘요.','''<div class="tv note chatty"><p><b>주문하시겠어요?</b><small>Are you ready to order?</small></p><p class="me"><b>스테이크 주세요.</b><small>Steak, please.</small></p></div>'''),
-  ('쓰거나 말하기','한국어로 쓰거나, 마이크를 누르고 말해요. 말이 끝나면 저절로 번역해요.','''<div class="tv note"><span class="rec"><i></i>내 말을 듣고 있어요</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [10,22,36,20,42,28,14])+'''</span></div>'''),
-  ('들려주기','번역한 말을 소리로 들려주고 큰 글씨로 보여 줘요. 천천히, 다시 들려줄 수도 있어요.','''<div class="tv note loud"><b>Steak, please.</b><span>스테이크 주세요.</span><span class="two"><i>다시 들려주기</i><i>천천히</i></span></div>''')],
+ feats=[('듣고 번역','상대가 말하면 받아 적고 한국어로 크게 보여 줘요. AI가 앞 대화를 보고 더 자연스럽게 번역해요.','''<div class="tv note chatty"><p><b>주문하시겠어요?</b><small>Are you ready to order?</small></p><p class="me"><b>스테이크 주세요.</b><small>Steak, please.</small></p></div>'''),
+  ('대답 제안','뭐라고 할지 막막할 때 대답 세 개를 보여 줘요. 누른 것만 상대에게 들려줘요.','''<div class="tv note reply"><b>이렇게 대답해 보세요</b><p>네, 스테이크 주세요.</p><p>아직 고르고 있어요.</p><p>추천 메뉴가 있나요?</p></div>'''),
+  ('한국어로 말하기','버튼을 누르고 말하면 상대의 말로 번역해요. 글로 써도 되고, 쓰다가 이어서 말해도 돼요.','''<div class="tv note"><span class="rec"><i></i>내 말을 듣고 있어요</span><span class="wave">'''+''.join(f'<i style="height:{h}px"></i>' for h in [10,22,36,20,42,28,14])+'''</span></div>'''),
+  ('들려주기','번역한 말을 소리로 들려주고 큰 글씨로 보여 줘요. 천천히, 다시 들려줄 수도 있어요.','''<div class="tv note loud"><b>Steak, please.</b><span>스테이크 주세요.</span><span class="two"><i>다시 들려주기</i><i>천천히</i></span></div>'''),
+  ('못 알아들었을 때','버튼 하나로 “다시 말해 주세요”, “천천히 말해 주세요”를 상대의 말로 들려줘요.','''<div class="tv note loud ask"><span class="two"><i>다시 말해 주세요</i><i>천천히 말해 주세요</i></span><p>Sorry, could you say that again, please?</p></div>'''),
+  ('자주 쓰는 말','이름이나 용어를 넣어 두면 더 잘 알아듣고, 늘 같은 말로 번역해요.','''<div class="tv note chatty"><p><mark>미디엄레어</mark> → <mark>medium rare</mark></p><p class="me"><b>미디엄레어로 주세요.</b><small>Medium rare, please.</small></p></div>''')],
  priv='듣고 번역하는 일은 휴대폰 안에서 해요',pd='말소리와 대화한 글을 저장하거나 저희에게 보내지 않아요. 대화를 끝내면 글도 사라져요. 단, 외부 AI를 직접 켜면 대화한 글이 그 회사로 가요. 소리로 들려줄 때는 휴대폰에 있는 음성 읽기를 써요. 인터넷은 주로 언어 파일과 AI 모델을 받을 때 써요. 구글 번역 도구가 오류 같은 사용 정보를 보낼 수 있지만, 대화한 글은 들어가지 않아요.',
- miss=('가끔은 잘못 알아들어요','휴대폰 속 작은 AI가 듣고 번역해요. 시끄러운 곳이나 빠른 말에서는 잘못 듣거나 틀리게 번역할 수 있어요.','병원, 계약처럼 중요한 이야기는 꼭 다시 확인해 주세요.'),
- need='안드로이드 13 이상, 64비트 휴대폰',langs='상대의 말은 영어, 일본어, 중국어. 내 말은 한국어예요.',model='언어 파일을 받으니 와이파이에서 해 주세요. 앱의 “언어 미리 받기”에서 받아 두면 인터넷 없이도 쓸 수 있어요.',extra='소리를 듣기 전에 상대에게 번역 앱을 쓴다고 알려 주세요. 대화 화면이 보일 때만 들어요.',pkg='com.foCasey.liveconversation')}
+ miss=('가끔은 잘못 알아들어요','휴대폰 속 작은 AI가 듣고, 번역하고, 대답을 제안해요. 시끄러운 곳이나 빠른 말에서는 잘못 듣거나 틀리게 번역할 수 있어요.','병원, 계약처럼 중요한 이야기는 꼭 다시 확인해 주세요.'),
+ need='안드로이드 13 이상, 64비트 휴대폰',langs='상대의 말은 영어, 일본어, 중국어. 내 말은 한국어예요.',cloud='번역과 대답 제안',model='AI 모델(약 3.3GB, 메모리가 적은 휴대폰은 약 1.1GB)과 언어 파일을 받으니 와이파이에서 해 주세요. 다른 foC 앱이 받아 둔 같은 모델은 함께 써요. 앱 설정의 “언어 미리 받기”까지 해 두면 인터넷 없이도 쓸 수 있어요.',extra='소리를 듣기 전에 상대에게 번역 앱을 쓴다고 알려 주세요. 대화 화면이 보일 때만 들어요.<br>대답 제안은 Gemma 4 모델이나 외부 AI를 쓸 때만 나와요.',pkg='com.foCasey.liveconversation')}
 
 # 아직 정해지지 않은 앱: 동물만 먼저 보여 줌. 앱이 정해지면 APPS 로 옮김
 SOON = {
