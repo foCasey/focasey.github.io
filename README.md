@@ -9,7 +9,7 @@ foC 앱의 소개 · 설치 안내 · 개인정보처리방침. GitHub Pages 로
 | foC 실시간번역 | `/apps/translator/` , `/apps/translator/privacy/` |
 | foC 실시간노트 | `/apps/notes/` , `/apps/notes/privacy/` |
 | foC 실시간대화 | `/apps/talk/` , `/apps/talk/privacy/` |
-| 공지사항 (두 앱에서 바로 열림. 주소를 바꾸지 않는다) | `/apps/notice/` , `/apps/notice/?app=notes` , `/apps/notice/?app=translator` |
+| 공지사항 (앱에서 바로 열림. 주소를 바꾸지 않는다) | `/apps/notice/` , `/apps/notice/?app=notes` , `/apps/notice/?app=translator` , `/apps/notice/?app=talk` |
 | 의견 보내기 (앱에서 열면 구글 설문지로 바로 넘김. 주소를 바꾸지 않는다) | `/apps/feedback/` , `/apps/feedback/?app=notes` , `/apps/feedback/?app=translator` |
 | 테스터 모집 | `/apps/tester/` |
 | 앱 구상 중 (고양이 · 펭귄) | `/apps/cat/` , `/apps/penguin/` |
